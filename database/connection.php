@@ -1,0 +1,22 @@
+<?php
+
+// /ERP/database/connection.php
+
+$host = 'localhost'; // Adresse du serveur de base de données
+$dbname = 'dym_global'; // Nom de la base de données
+$username = 'root'; // Nom d'utilisateur de la base de données
+$password = ''; // Mot de passe de la base de données*/
+
+/*
+user admin : johnAdmin@gmail.com
+password : password123
+*/
+
+date_default_timezone_set('Africa/Abidjan');
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Erreur de connexion à la base de données : " . $e->getMessage());
+}
